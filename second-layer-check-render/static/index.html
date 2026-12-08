@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Second Layer Check · PC Matic</title>
+<style>
+:root{
+  --brand:#5dcb83; --brand-dark:#1f7a4a; --ink:#232323; --muted:#5b6470; --page:#ffffff; --panel:#eef6fc;
+  --line:#dae1e7; --accent:#1f7a4a; --accent-soft:#e6f6ec; --warn:#b45309; --warn-soft:#fff6e8;
+  --shadow:0 6px 18px rgba(35,35,35,.10);
+  --head:"Avenir Next","Avenir","Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+  --body:"Avenir Next","Avenir","Segoe UI","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.hidden{display:none !important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--head);font-weight:900;letter-spacing:-.02em;line-height:1.12;margin:0 0 .5em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 10px rgba(35,35,35,.08)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap}
+.lock{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:900;font-style:italic;font-size:24px;letter-spacing:-.03em;text-decoration:none;color:var(--ink)}
+.lock small{font-style:normal;font-weight:700;font-size:14px;color:var(--muted);letter-spacing:0;margin-left:4px}
+.pnav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.pnav button,.tbtn{border:0;background:transparent;font:600 14px var(--body);color:var(--ink);padding:8px 9px;border-radius:999px;cursor:pointer}
+.pnav button:hover,.tbtn:hover{background:var(--panel)}
+.tools{display:flex;gap:2px}
+body.inreport .lock small{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;background:var(--brand);color:var(--ink);font:800 19px var(--head);padding:18px 40px;min-height:56px;cursor:pointer;box-shadow:0 8px 18px rgba(93,203,131,.35);transition:transform .15s,box-shadow .15s;text-decoration:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(93,203,131,.45)}
+.btn.ghost{background:#fff;border:2px solid var(--line);box-shadow:none;font-size:16px;padding:12px 22px;min-height:46px}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:none}
+
+/* home */
+.hero{padding-top:56px;padding-bottom:24px}
+.seg{display:inline-flex;background:var(--line);border-radius:12px;padding:5px;margin-bottom:26px;font-weight:700;font-size:15px}
+.seg span{padding:8px 16px;border-radius:9px}
+.seg .on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero h1{font-size:54px;max-width:900px}
+.sub{font-size:20px;color:#3a414a;max-width:760px;margin:0 0 28px}
+.meta{color:var(--muted);font-size:15px;margin:14px 0 0}
+.figcard{margin:40px 0 10px;border:2px solid var(--line);border-radius:20px;padding:22px 22px 16px;background:#fff;box-shadow:var(--shadow)}
+.figtop{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.count{font-family:var(--head);font-weight:900;font-size:46px;line-height:1}
+.count small{font-size:18px;font-weight:700;color:var(--muted);margin-left:6px}
+.figlab{font-weight:700;color:var(--muted);font-size:15px}
+#heroHost svg{width:100%;height:auto;display:block}
+.slide{display:flex;align-items:center;gap:14px;margin-top:12px;flex-wrap:wrap}
+.slide label{font-weight:700;font-size:15px}
+input[type=range]{flex:1;min-width:200px;accent-color:var(--brand-dark);height:32px}
+.cap{font-size:19px;font-weight:700;margin:14px 0 0;line-height:1.4}
+.cap .acc{display:block;color:var(--accent)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:34px 0}
+.c3{background:var(--panel);border-radius:16px;padding:20px}
+.c3 h3{font-size:19px}
+.c3 p{margin:0;font-size:16px;color:#333}
+.hand{border-left:5px solid var(--brand);background:var(--accent-soft);border-radius:12px;padding:16px 20px;margin:0 0 14px}
+.constraint{color:var(--muted);font-size:15px;margin:0 0 26px}
+
+/* quiz */
+.qwrap{max-width:780px;margin:0 auto;padding:40px 24px 80px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .3s}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:14px;font-weight:700;margin:10px 0 26px}
+.qarea{color:var(--accent);font-weight:800;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+#qPrompt{font-size:32px;margin:6px 0 10px}
+#qHelp{color:var(--muted);margin:0 0 18px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 10px;font:600 17px var(--body);color:var(--ink);cursor:pointer;min-height:56px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt.picked{border-color:var(--brand-dark);background:var(--accent-soft)}
+.opt.ns{border-style:dashed;color:var(--muted);font-weight:500}
+.pill{font-size:12px;font-weight:800;background:var(--brand-dark);color:#fff;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;font-weight:700;margin:22px 0 12px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.own label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.ownrow{display:flex;gap:10px;align-items:flex-start}
+.ownrow textarea{flex:1;min-height:64px;border:2px solid var(--line);border-radius:12px;padding:12px;font:16px var(--body);resize:vertical}
+.ownrow textarea:focus{border-color:var(--ink);outline:none}
+.speak{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font:700 15px var(--body);cursor:pointer;min-height:48px;white-space:nowrap}
+.speak:hover{border-color:var(--ink)}
+.speak.live{background:var(--warn-soft);border-color:var(--warn)}
+.rule{font-size:14px;color:var(--muted);margin:8px 0 18px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.lead input{width:100%;border:2px solid var(--line);border-radius:12px;padding:14px;font:17px var(--body);margin:6px 0 14px;min-height:50px}
+.lead input:focus{border-color:var(--ink);outline:none}
+.lead label{font-weight:700;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.err{color:#a32020;font-weight:700;font-size:15px;min-height:22px}
+.fine{color:var(--muted);font-size:14px}
+
+/* report */
+#report{padding-bottom:0}
+.rhead{background:var(--ink);color:#fff;padding:44px 0 40px}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.rhead h1{font-size:44px;margin:8px 0 6px;color:#fff}
+.prep{color:#c9ced4;margin:0 0 26px}
+.scoreline{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.bigscore{font-family:var(--head);font-weight:900;font-size:80px;line-height:.9}
+.bigscore small{display:block;font-size:14px;font-weight:700;color:#c9ced4;letter-spacing:.02em;margin-top:8px}
+.vname{font-family:var(--head);font-weight:900;font-size:30px;color:var(--brand);margin:0 0 6px}
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:28px 0 12px}
+.rung{border:2px solid #4a5058;border-radius:12px;padding:12px;font-size:14px;color:#dfe3e7;position:relative}
+.rung b{display:block;color:#fff;font-size:15px}
+.rung .rg{font-size:12px;font-weight:800;color:#9aa3ad}
+.rung.you{border-color:var(--brand);background:rgba(93,203,131,.14)}
+.youtag{display:inline-block;background:var(--brand);color:var(--ink);font-weight:900;font-size:12px;border-radius:99px;padding:2px 9px;margin-top:6px}
+.hnote{color:#c9ced4;font-size:14px;margin:6px 0 0}
+.walk{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0 8px}
+.wc{background:var(--panel);border:2px solid transparent;border-radius:14px;padding:14px;cursor:pointer;text-align:left;font:15px var(--body);color:var(--ink)}
+.wc:hover{border-color:var(--ink)}
+.wc .k{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.wc b{display:block;font-family:var(--head);font-size:17px;margin:4px 0}
+.part{padding:54px 0 10px;border-top:1px solid var(--line);scroll-margin-top:80px}
+.plabel{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.part h2{font-size:38px;margin:6px 0 10px}
+.lede{font-size:18px;color:#3a414a;max-width:820px}
+.box{background:var(--panel);border-radius:16px;padding:20px 24px;margin:20px 0}
+.box h3{font-size:20px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.tile{border:2px solid var(--line);border-radius:16px;padding:18px}
+.tile b{display:block;font-family:var(--head);font-weight:900;font-size:36px;line-height:1.05}
+.tile span{font-size:14px;color:var(--muted)}
+.seatcard{border:2px solid var(--brand);border-radius:16px;padding:20px 24px;margin:18px 0}
+.scale{margin:14px 0 8px}
+.srow{display:grid;grid-template-columns:200px 1fr 48px;gap:14px;align-items:center;padding:8px 0}
+.srow.shead{padding:0 0 4px}
+.sname{font-weight:700;font-size:15px}
+.sweak .sname{font-weight:900}
+.stag{display:block;font-size:12px;font-weight:800;color:var(--warn)}
+.strack{position:relative;height:16px;border-radius:99px;overflow:visible}
+.strack.bare{height:40px}
+.bseg{position:absolute;top:0;bottom:0;border-right:2px solid #fff}
+.bseg:nth-child(1){background:#f3d9c9;border-radius:99px 0 0 99px}
+.bseg:nth-child(2){background:#f2ead2}
+.bseg:nth-child(3){background:#dcefe2}
+.bseg:nth-child(4){background:#bfe6cc;border-radius:0 99px 99px 0}
+.bz{position:absolute;bottom:0;font-size:12px;font-weight:800;line-height:1.2;padding:0 4px;color:var(--muted)}
+.bz i{display:block;font-style:normal;font-weight:600;font-size:11px}
+.bz.byou{color:var(--ink)}
+.snext{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}
+.sdot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.sweak .sdot{width:24px;height:24px;margin:-12px 0 0 -12px;background:var(--warn);box-shadow:0 0 0 2px var(--warn)}
+.sval{font-family:var(--head);font-weight:900;font-size:20px;text-align:right}
+.sread{background:var(--accent-soft);border-radius:12px;padding:12px 16px;margin:10px 0 0}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.acard{border:2px solid var(--line);border-radius:16px;padding:16px 18px}
+.ahead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.ahead h4{font-size:18px;margin:0}
+.acard .sc{font-family:var(--head);font-weight:900;font-size:28px}
+.anch{font-size:13px;color:var(--muted);background:var(--panel);border-radius:10px;padding:8px 12px;margin:0 0 8px}
+.aband{font-size:13px;font-weight:800;color:var(--accent)}
+.awhat{font-size:14px;color:var(--muted);margin:4px 0 8px}
+.arow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+.ascore{font-weight:800;white-space:nowrap}
+.aans small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-bottom:2px}
+.gchip{font-style:normal;font-size:11px;font-weight:800;color:var(--warn);border:1px solid var(--warn);border-radius:99px;padding:1px 7px;margin-left:4px}
+.na{font-size:13px;font-weight:800;color:var(--warn)}
+.move{border-left:5px solid var(--brand-dark);background:var(--accent-soft);border-radius:12px;padding:16px 20px;margin:20px 0}
+.handoff{color:var(--muted);font-style:italic;margin:24px 0 0}
+.sum{border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.sumrow{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.sumrow:last-child{border-bottom:0}
+.sumrow b{font-family:var(--head);font-size:20px}
+.dark{background:var(--ink);color:#fff;border-radius:18px;padding:26px 28px;margin:18px 0}
+.dark .fig{font-family:var(--head);font-weight:900;font-size:64px;line-height:1;color:var(--brand)}
+.lever{display:grid;grid-template-columns:220px 1fr 110px;gap:14px;align-items:center;margin:10px 0}
+.lever output{font-weight:800;text-align:right}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin:14px 0}
+.mod{border:2px solid var(--line);border-radius:14px;padding:16px}
+.mod b{display:block;font-family:var(--head);font-size:17px;margin-bottom:4px}
+.mod .cv{font-size:13px;color:var(--muted);margin-top:6px}
+.gap{border:2px solid var(--line);border-radius:18px;padding:22px 24px;margin:18px 0;break-inside:avoid}
+.gap h3{font-size:22px}
+.gtag{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:3px 10px;background:var(--warn-soft);color:var(--warn);border:1px solid var(--warn);margin-bottom:8px}
+.gf{display:grid;grid-template-columns:200px 1fr;gap:4px 16px;margin:6px 0}
+.gf dt{font-weight:800;font-size:14px;color:var(--muted)}
+.gf dd{margin:0 0 6px}
+.words{background:var(--warn-soft);border-left:5px solid var(--warn);border-radius:10px;padding:12px 16px;margin:12px 0;font-style:italic}
+.phase{border:2px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.phase .pt{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:3px 10px}
+.rc{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rc .h{font-weight:800}
+.apx dt{font-weight:800;margin-top:12px}
+.apx dd{margin:2px 0 0}
+.ribbon{background:var(--ink);color:#fff;padding:40px 0;margin-top:50px}
+.ribbon h2{color:#fff;font-size:32px}
+.ribbon .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ribbon .btn.ghost{background:transparent;color:#fff;border-color:#4a5058}
+.foot{padding:26px 0 40px;color:var(--muted);font-size:14px}
+#chartHost svg{width:100%;height:auto}
+
+@media (max-width:860px){
+  .hero h1{font-size:40px}
+  .cards3,.tiles{grid-template-columns:1fr}
+  .walk{grid-template-columns:1fr 1fr}
+  .areas{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .hero{padding-top:32px;padding-bottom:12px}
+  .hero h1{font-size:31px}
+  .sub{font-size:17px}
+  .btn{width:100%;padding:16px 20px;font-size:18px}
+  .figcard{padding:14px 12px;border-radius:16px}
+  .count{font-size:36px}
+  .cap{font-size:16px}
+  #qPrompt{font-size:25px}
+  .ownrow{flex-direction:column}
+  .speak{width:100%}
+  .two{grid-template-columns:1fr}
+  .rhead h1{font-size:32px}
+  .scoreline{grid-template-columns:1fr}
+  .bigscore{font-size:64px}
+  .strip{grid-template-columns:1fr}
+  .walk{grid-template-columns:1fr}
+  .part h2{font-size:30px}
+  .srow{grid-template-columns:1fr 44px}
+  .srow .sname{grid-column:1 / -1}
+  .srow .strack{grid-column:1}
+  .srow.shead div:first-child,.srow.shead div:last-child{display:none}
+  .bz{font-size:10px}.bz i{font-size:9px}
+  .gf{grid-template-columns:1fr}
+  .rc{grid-template-columns:1fr}
+  .lever{grid-template-columns:1fr}
+  .lever output{text-align:left}
+  .dark .fig{font-size:48px}
+  .top{position:static}
+  .pnav{width:100%;margin-left:0;overflow-x:auto;flex-wrap:nowrap}
+  .pnav button,.tbtn{white-space:nowrap}
+  .tools{width:100%}
+  .lock{font-size:20px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important;scroll-behavior:auto !important}}
+@media print{
+  #home,#quiz,#lead,.noprint,.top{display:none !important}
+  #report{display:block !important}
+  .gap,.acard,.phase,.box,.scale{break-inside:avoid}
+  .rhead,.dark,.ribbon{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .part{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="lock" href="#" id="homeLink" aria-label="PC Matic, The Second Layer Check">
+      <svg width="26" height="30" viewBox="0 0 26 30" role="img" aria-label="Shield"><path d="M13 1 L24 5 V14 C24 21 19 26 13 29 C7 26 2 21 2 14 V5 Z" fill="#232323"/><path d="M13 6 L19 8.5 V14 C19 18 16.5 21 13 23 Z" fill="#fff"/></svg>
+      PC Matic <small>The Second Layer Check</small>
+    </a>
+    <nav class="pnav noprint hidden" id="pnav" aria-label="Report parts">
+      <button data-go="p1">1 · Diagnosis</button>
+      <button data-go="p2">2 · The count</button>
+      <button data-go="p3">3 · Fix map</button>
+      <button data-go="p4">4 · Plan</button>
+      <button data-go="p5">5 · Receipts</button>
+    </nav>
+    <div class="tools noprint hidden" id="tools">
+      <button class="tbtn" id="prBtn">Print</button>
+      <button class="tbtn" id="dlBtn">Download this report</button>
+      <button class="tbtn" id="againTop">Start again</button>
+    </div>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="wrap hero">
+    <div class="seg" aria-hidden="true"><span class="on">For MSP owners and IT leads</span></div>
+    <h1>If a program nobody has seen before landed on every machine you look after, how many would run it?</h1>
+    <p class="sub">This check scores four areas that decide whether an unknown program runs or is stopped. It counts the machines that would let it run, from your own answers. And it names the gaps, worst first, with what closes each one.</p>
+    <button class="btn" id="startBtn">Start the check</button>
+    <p class="meta">13 questions plus your name, about 4 minutes. No sign up until the end. Nothing is installed or scanned.</p>
+
+    <div class="figcard">
+      <div class="figtop">
+        <div><div class="count"><span id="hBig">40</span><small id="hOf">of 40 machines ran it</small></div>
+        <div class="figlab" id="hLab">An unknown installer just landed on every machine.</div></div>
+      </div>
+      <div id="heroHost"></div>
+      <div class="slide">
+        <label for="heroSlide">Machines with a second layer</label>
+        <input type="range" id="heroSlide" min="0" max="40" step="1" value="0" aria-describedby="hLab">
+        <strong id="heroVal">0</strong>
+      </div>
+      <p class="cap">Your security product decides what to do after a program runs.<span class="acc">A second layer decides whether it runs at all.</span></p>
+    </div>
+
+    <div class="cards3">
+      <div class="c3"><h3>What it scores</h3><p>Four areas out of ten: what runs by default, who says yes to new software, the side doors around a block, and whether there is room for a second layer.</p></div>
+      <div class="c3"><h3>What it counts</h3><p>The machines that would run a program nobody has seen before. Your machine count times your own answer, with the sum shown.</p></div>
+      <div class="c3"><h3>What it will not do</h3><p>Put a price on a breach, compare vendors, or quote an industry average. Every number in the report comes from you.</p></div>
+    </div>
+    <div class="hand"><b>Already looking at a PC Matic trial?</b> PC Matic offers a free trial for MSPs and for PC Matic Pro. This check does not replace it. It tells you which machines and which gaps to point the trial at first.</div>
+    <p class="constraint">This check installs nothing and scans nothing. It reads only your answers, and it makes no judgement about whether you have been breached.</p>
+    <button class="btn" id="startBtn2">Start the check</button>
+    <p class="meta" id="homeDeliver">Your answers stay in your browser while you answer.</p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz" class="hidden">
+  <div class="qwrap">
+    <div class="bar"><i id="qBar" style="width:0%"></i></div>
+    <div class="qmeta"><span id="qCount">Question 1 of 14</span><span id="qTime">About 4 minutes left</span></div>
+    <div class="qarea" id="qArea"></div>
+    <h2 id="qPrompt"></h2>
+    <p id="qHelp"></p>
+    <div id="qOpts" role="group"></div>
+    <div class="or">or answer it in your own words</div>
+    <div class="own">
+      <label for="qOwn" id="qOwnLab">Your own words (optional)</label>
+      <div class="ownrow"><textarea id="qOwn" placeholder="Type, or press Speak it"></textarea><button class="speak" id="speakBtn" type="button">Speak it</button></div>
+      <p class="rule" id="qRule">If you tap an option and type as well, the tapped option sets the score and the plan order, and your words are what the report quotes.</p>
+    </div>
+    <div class="qnav"><button class="btn ghost" id="backBtn">Back</button><button class="btn ghost" id="continue">Continue</button></div>
+  </div>
+</section>
+
+<!-- CAPTURE -->
+<section id="lead" class="hidden">
+  <div class="qwrap lead">
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="qmeta"><span>Question 14 of 14</span><span>Last one</span></div>
+    <h2 id="leadHead" style="font-size:32px">Your report is already built. Whose name goes on the front?</h2>
+    <p class="fine">This only puts a name on the front page. It changes nothing in the scoring. A work or a personal address both work.</p>
+    <div class="two">
+      <div><label for="fFirst">First name</label><input id="fFirst" autocomplete="given-name"></div>
+      <div><label for="fLast">Last name</label><input id="fLast" autocomplete="family-name"></div>
+    </div>
+    <label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email">
+    <label for="fOrg">Organisation</label><input id="fOrg" autocomplete="organization">
+    <div class="err" id="leadErr" role="alert"></div>
+    <div class="qnav"><button class="btn ghost" id="leadBack">Back</button><button class="btn" id="seeBtn">See my report</button></div>
+    <p class="fine" id="deliverLine">Nothing has left your browser. This page is running as a file on your machine, so your answers are kept here and nowhere else.</p>
+  </div>
+</section>
+
+<!-- REPORT -->
+<section id="report" class="hidden">
+  <div id="reportBody"></div>
+</section>
+
+<script>
+"use strict";
+var SPEC = {"meta":{"client":"PC Matic","interviewee":"Shaler (Shay) Houser","url":"https://www.pcmatic.com","diagnostic_name":"The Second Layer Check","slug":"second-layer-check","thesis":"Your main security product decides what to do after a program runs. A second layer decides whether it runs at all, and most fleets have never counted how many machines are missing it.","wedge":"The site sells a product. The call says the buyer is the MSP owner and the sale is a layer that works in conjunction with the EDR a client already has, not a replacement for it, so the question worth asking is how many machines still run whatever they are given.","target_user":"MSP owner first; in house CTO or network administrator second","sources":["https://www.pcmatic.com/","https://www.pcmatic.com/pro/","https://www.pcmatic.com/msp"]},"truth_boundary":{"unit":"count of endpoints","unit_reason":"PC Matic publishes no business or MSP pricing and none was given on the call, so the check counts the endpoints that would run a never seen program instead of pricing a breach.","may_claim":["how many of the reader's endpoints run an unknown program by default, from their own two answers","which areas leave that door open, by a printed rule","which PC Matic capability addresses each gap, or that none does"],"will_not_claim":["any money figure: breach cost, saving, margin or revenue","that the reader has been or will be breached","any comparison with another security vendor","any industry average or percentage of businesses","any compliance outcome"],"has_public_pricing":false,"has_existing_calculator":false,"money_allowed":false},"areas":[{"id":"posture","name":"What runs by default","what":"Whether a program nobody has seen before is stopped before it runs, or allowed to run while something watches it.","anchor_1":"Every machine runs whatever it is given, and the security product reacts afterwards.","anchor_10":"Every machine blocks an unknown program until someone approves it, and nobody works as a local admin."},{"id":"approvals","name":"Who says yes","what":"Whether new software is approved by a named person through one route, and whether that route could carry the load.","anchor_1":"Whoever is at the machine installs what they like, and a block would flood the team.","anchor_10":"Requests arrive in one place, a named person decides, and the team already runs it day to day."},{"id":"sidedoors","name":"The side doors","what":"Whether the routes around a file block, namely scripts, Office macros, remote desktop and USB storage, are controlled.","anchor_1":"Scripts, macros, remote desktop and USB are open on most machines.","anchor_10":"Scripts, macros, remote desktop and USB are controlled machine by machine."},{"id":"fit","name":"Room for a second layer","what":"Whether a prevention layer could go on top of what already runs, without replacing anything, and how fast it could reach every machine.","anchor_1":"Adding anything means replacing the main product, and rollout takes weeks of hand work.","anchor_10":"A layer sits alongside what runs today and reaches every machine the same day."}],"seats":[{"id":"msp","label":"MSP owner","read":"You carry the risk for every client at once. One unknown program running at one client is your phone call, your time and possibly your contract, so the count in Part 2 is really a count of the calls you have not had yet.","other":"Your clients ask why the security product they already pay you for did not stop it."},{"id":"it","label":"In house IT lead (CTO or network administrator)","read":"You answer for one estate and you answer upwards. The count in Part 2 is the number of your own machines where a new program gets the benefit of the doubt, and it is the number your leadership will ask for after an incident.","other":"Your leadership or board ask what stopped it, not what detected it."}],"bands":[{"name":"Allow by default","min":0,"max":4,"meaning":"Unknown programs run on most machines, and at least one area leaves the door wide open."},{"name":"Platform only","min":4,"max":6,"meaning":"The main security product is doing all the work. It watches what runs, but very little stops a program before it starts."},{"name":"Second layer started","min":6,"max":8,"meaning":"A prevention layer exists in places, but one area still lets an unknown program through or would not survive a wider rollout."},{"name":"Run only what you trust","min":8,"max":10,"meaning":"Unknown programs are blocked by default, the side doors are shut, and approvals run without drowning the team."}],"verdict":{"rule":"weakest_area","explanation":"A blocked program can still get in through a script, a macro or a remote session, so the fleet is only as closed as its most open area. The verdict follows the weakest area, not the average."},"gap_rule":{"type":"score_below","threshold":6.5,"statement":"Any answer scoring below 6.5 out of 10 counts as a gap and gets its own card in Part 3."},"questions":[{"id":"seat","type":"persona","prompt":"Which of these best describes you?","effects":["persona","wording","lead_score"],"options":[{"text":"MSP owner, looking after machines for clients","value":"msp"},{"text":"In house IT lead, CTO or network administrator","value":"it"}]},{"id":"sector","type":"context","prompt":"Who are the machines mostly for?","effects":["wording","caveat"],"options":[{"text":"Small and mid sized businesses","value":"smb"},{"text":"Schools or school districts","value":"edu"},{"text":"State or local government","value":"gov"},{"text":"A mix of all of these","value":"mix"}]},{"id":"endpoints","type":"sizing","prompt":"Roughly how many Windows machines do you look after in total?","help":"Laptops, desktops and servers. Each band uses one working figure, shown in the report. If you type an exact figure below, the typed figure is used instead.","effects":["count","lead_score"],"options":[{"text":"Under 100","value":60},{"text":"100 to 500","value":300},{"text":"500 to 2,000","value":1200},{"text":"2,000 to 10,000","value":6000},{"text":"More than 10,000","value":12000},{"text":"Not sure","value":null}]},{"id":"unknown","type":"scored","area":"posture","prompt":"When a program nobody has seen before tries to run, what happens across those machines?","help":"Think of a new installer or a downloaded tool. Your answer also sets the share used in the count.","effects":["score","gap","verdict","count"],"options":[{"text":"It runs everywhere. Our security product watches what it does","score":2,"value":1},{"text":"It is blocked on a few machines and runs on the rest","score":4,"value":0.75},{"text":"It is blocked on about half","score":6,"value":0.5},{"text":"It is blocked on most machines, with some exceptions","score":8,"value":0.2},{"text":"It is blocked everywhere until someone approves it","score":10,"value":0},{"text":"Not sure","score":null,"value":null}],"fix":{"why_flagged":"Below the gap line of 6.5: on a meaningful share of machines an unknown program runs first and is judged afterwards.","hurts":"Ransomware and new malware are exactly the programs nobody has seen before. On these machines they get to run, and the outcome rests on how fast the security product recognises them.","fix":"Switch the machines to default deny: anything not on a known good list is blocked until approved.","owner":"allowlist","closes":"A program not on the list never starts, so it does not matter whether anything recognises it.","good":"A brand new installer is stopped on every machine and lands as an approval request instead.","first":"Put one client site or one department on default deny for a month and watch what it blocks.","plan":"Move the exposed machines to default deny, one site at a time."}},{"id":"admin","type":"scored","area":"posture","prompt":"Do people work day to day with local admin rights on their machines?","effects":["score","gap"],"options":[{"text":"Most people do","score":2},{"text":"Some do, by exception","score":6},{"text":"Nobody does day to day","score":9},{"text":"Not sure","score":null}],"fix":{"why_flagged":"Below the gap line of 6.5: a user who is a local admin can install, change and switch off software on their own machine.","hurts":"Every admin session is a session where a mistake or a malicious program has the run of the machine.","fix":"Remove standing local admin rights and grant them only for a task, then take them back.","owner":"none","closes":"Nothing PC Matic sells removes admin rights. That is a change in how accounts are set up, and it is worth doing whatever else you buy.","good":"Nobody signs in as an admin to read email or browse.","first":"List who has local admin today and remove it from one team.","plan":"Take standing admin rights away, team by team."}},{"id":"approver","type":"scored","area":"approvals","prompt":"When someone needs a new program, who says yes?","effects":["score","gap"],"options":[{"text":"Nobody. People install what they need","score":2},{"text":"A tech decides case by case from a ticket","score":5},{"text":"A named person per client or team, from a set list","score":8},{"text":"Requests land in one queue, already identified, and a named person decides","score":9},{"text":"Not sure","score":null}],"fix":{"why_flagged":"Below the gap line of 6.5: there is no single route for saying yes, so there is no single place to say no.","hurts":"Software arrives by whoever happened to be asked. A block cannot work until somebody owns the yes.","fix":"Name one approver per client or team and route every request to one place.","owner":"approval","closes":"Requests arrive in one hub with the program identified, so a named person decides once instead of a tech guessing each time.","good":"Every new program has one owner who said yes, and you can see who.","first":"Name the approver for your biggest client or team this week.","plan":"Give every new program one route and one named approver."}},{"id":"load","type":"scored","area":"approvals","prompt":"If every unknown program needed approval from tomorrow, could your team handle the requests?","help":"This is the honest objection to allowlisting. Answer it straight.","effects":["score","gap","caveat"],"options":[{"text":"No. We would drown in tickets","score":2},{"text":"We would cope, but other work would slip","score":5},{"text":"Yes, we have a process that would hold","score":8},{"text":"We already work this way","score":10},{"text":"Not sure","score":null}],"fix":{"why_flagged":"Below the gap line of 6.5: the team expects allowlisting to create more requests than it can carry.","hurts":"This is why allowlisting projects stall. If the queue floods, people get exceptions, and exceptions quietly become the default again.","fix":"Start from a list of programs that are already known to be safe, so only the genuinely new ones reach a person.","owner":"allowlist","closes":"A large shared list of known good programs means common software is already approved and the queue only carries what nobody has seen. We cannot tell you how much smaller your queue gets; ask PC Matic for that figure on a trial.","good":"The approval queue is short enough that nobody asks for an exception to avoid it.","first":"Run a trial on one site and count the requests it actually raises in a week.","plan":"Measure the real approval load before rolling wider."}},{"id":"scripts","type":"scored","area":"sidedoors","prompt":"Can scripts and Office macros run freely on your machines?","effects":["score","gap"],"options":[{"text":"Yes, on most machines","score":2},{"text":"Macros are restricted, scripts are not","score":5},{"text":"Both are controlled","score":9},{"text":"Not sure","score":null}],"fix":{"why_flagged":"Below the gap line of 6.5: scripts or macros can run without passing any list.","hurts":"An attack that never drops a program file walks straight past a file block. Scripts and macros are how it does that.","fix":"Control which scripts and macros may run, the same way you control programs.","owner":"scripts","closes":"Script and macro control applies the allow or block decision to scripts and macros, not only to programs.","good":"A macro in an emailed document cannot start a script that nobody approved.","first":"Find which teams genuinely need macros and lock them down everywhere else.","plan":"Bring scripts and macros under the same allow or block rule."}},{"id":"remote","type":"scored","area":"sidedoors","prompt":"How are remote desktop and USB storage handled?","effects":["score","gap"],"options":[{"text":"Both are open on most machines","score":2},{"text":"One is locked down, the other is not","score":5},{"text":"Both are controlled machine by machine","score":9},{"text":"Not sure","score":null}],"fix":{"why_flagged":"Below the gap line of 6.5: remote desktop or USB storage is open on machines that do not need it.","hurts":"An open remote desktop port is a way in from outside, and a USB stick is a way in by hand. Neither needs to beat a file block.","fix":"Close remote desktop where it is not needed and control which USB devices may connect.","owner":"remote","closes":"Remote desktop control and device control set these per machine from the same console.","good":"Remote desktop is open only where someone needs it, and an unknown USB stick does nothing.","first":"Turn off remote desktop on every machine that has not used it this month.","plan":"Shut remote desktop and USB where they are not needed."}},{"id":"replace","type":"scored","area":"fit","prompt":"If you added a prevention layer, what would you have to replace?","effects":["score","gap","caveat"],"options":[{"text":"Our main security product, and we are tied into it","score":3},{"text":"Nothing, but it would be a long project","score":5},{"text":"Nothing. It could sit alongside what we run","score":9},{"text":"Not sure","score":null}],"fix":{"why_flagged":"Below the gap line of 6.5: the team believes a prevention layer means replacing something or a long project.","hurts":"If adding protection means ripping out the main product, it never gets added. The gap stays open because of a belief about the work, not the work.","fix":"Treat prevention as a layer on top of the current product, not a swap.","owner":"console","closes":"PC Matic states its allowlisting layers alongside an existing endpoint security product, so nothing has to come out.","good":"Your current security product stays, and a block layer runs next to it.","first":"Check one machine: install the layer next to the current product and confirm both run.","plan":"Add the layer next to what runs today, replacing nothing."}},{"id":"rollout","type":"scored","area":"fit","prompt":"How long does it take you to push a new agent to every machine?","effects":["score","gap"],"options":[{"text":"Weeks, machine by machine","score":2},{"text":"A few days, with some hand work","score":5},{"text":"The same day, from our management tool","score":9},{"text":"Not sure","score":null}],"fix":{"why_flagged":"Below the gap line of 6.5: rolling anything out to every machine is slow or manual.","hurts":"Slow rollout means the exposed count in Part 2 shrinks slowly, and every week of rollout is a week of exposure.","fix":"Deploy from one cloud console that pushes the agent and the policy together.","owner":"console","closes":"The PC Matic console is cloud based and states deployment across thousands of endpoints in a matter of hours.","good":"A new site is covered the day it is signed.","first":"Time one site from install to policy applied.","plan":"Make rollout a same day job from one console."}},{"id":"goal","type":"goal","prompt":"What would you most like to fix first?","effects":["priority","plan","lead_score"],"options":[{"text":"Stop unknown programs running","value":"posture"},{"text":"Keep approvals from swamping the team","value":"approvals"},{"text":"Close scripts, macros, remote desktop and USB","value":"sidedoors"},{"text":"Add protection without replacing anything","value":"fit"}]},{"id":"timing","type":"qualification","prompt":"When are you looking at this?","effects":["lead_score"],"options":[{"text":"This quarter","value":"now"},{"text":"In the next twelve months","value":"year"},{"text":"Just getting a picture for now","value":"later"}]}],"signature":{"label":"Machines that would run a program nobody has seen before","unit":"machines","formula":"machines you look after × share where an unknown program runs","inputs":["endpoints","unknown"],"suppressed_when":"If either the machine count or the unknown program answer comes back Not sure, no count is printed and the report names the missing answer.","part_title":"The count"},"capabilities":[{"id":"allowlist","name":"PC Matic Pro with the Global Allowlist","description":"Application allowlisting: only programs on a known good list run, everything else is blocked until approved. The list is shared and PC Matic states it covers 22 billion plus applications.","source":"https://www.pcmatic.com/pro/","addresses":["unknown","load"],"caveat":"We do not know how many approval requests it removes on your machines. A trial is how you find out."},{"id":"approval","name":"Approval Hub","description":"One place where requests for new programs arrive and get approved or refused.","source":"https://www.pcmatic.com/pro/","addresses":["approver"],"caveat":"It gives the yes a home. Someone on your side still has to own the decision."},{"id":"scripts","name":"Script & Macro Protection","description":"Applies the allow or block decision to scripts and Office macros, not only programs.","source":"https://www.pcmatic.com/pro/","addresses":["scripts"],"caveat":"Teams that rely on macros need their macros listed first."},{"id":"remote","name":"RDP Control and Device Control","description":"Turns remote desktop and USB storage on or off per machine.","source":"https://www.pcmatic.com/pro/","addresses":["remote"],"caveat":"Someone still has to decide which machines genuinely need remote desktop."},{"id":"console","name":"PC Matic cloud console","description":"Cloud management with per device profiles and one click allow or block policies across machines. PC Matic states it layers alongside an existing endpoint security product and deploys across thousands of endpoints in a matter of hours.","source":"https://www.pcmatic.com/msp","addresses":["replace","rollout"],"caveat":"Deployment speed is PC Matic's own claim. Time a site yourself on a trial."}],"lead_score":{"factors":[{"name":"Severity","max_points":30,"rule":"30 if the weakest area is under 4, 20 if under 6, 10 if under 8, else 0"},{"name":"Exposure scale","max_points":25,"rule":"25 if 1,000 or more machines would run an unknown program, 15 if 100 or more, 5 if any, 0 if none or unknown"},{"name":"Seat","max_points":20,"rule":"20 for an MSP owner, because PC Matic is building its MSP channel; 10 for an in house IT lead"},{"name":"Timing","max_points":15,"rule":"15 this quarter, 8 within twelve months, 0 just getting a picture"},{"name":"Fit","max_points":10,"rule":"10 if a layer can sit alongside what runs today, 0 otherwise"}],"bands":[{"name":"PRIORITY","min":70,"motion":"Call within a day and offer the MSP trial set up on one client site together."},{"name":"CORE","min":50,"motion":"Book a call this week to walk the report and agree a pilot site."},{"name":"POSSIBLE","min":30,"motion":"Send the report back with one question about their weakest area."},{"name":"WATCH","min":0,"motion":"Keep in touch. Check back in a quarter."}]},"homepage":{"thesis_line":"If a program nobody has seen before landed on every machine you look after, how many would run it?","interaction":"A fleet of forty named machines across five example sites. An unknown installer drops onto every machine: outlined machines run it and turn solid, machines with a second layer show a shield and stay outlined. A slider sets how many machines block unknown programs by default, and the count, the caption and the per site tallies recompute.","controls":["slider: machines that block unknown programs by default, 0 to 40"],"readout":"x of 40 machines ran it","expectation":"13 questions, about 4 minutes","truth_line":"Your answers stay in your browser. Nothing is installed and nothing is scanned."},"cta":{"label":"Start the MSP free trial","url":"https://www.pcmatic.com/contact/default.asp?customerType=msp&type=trial","framing":"MSP owners go to PC Matic's own MSP free trial; in house leads go to Schedule a Demo."},"plan":{"horizon":"first 90 days","phases":[{"title":"Phase 1, weeks 1 to 4","problem":"The area holding the worst single answer","action":"The first move from that area's gap card, on one site or team","capability":"from the gap card","future_state":"One site runs the fix and the approval load is measured","measure":"Machines on default deny at the pilot site; requests raised per week"},{"title":"Phase 2, weeks 5 to 8","problem":"The next gap area","action":"Its first move, widened to half the machines","capability":"from the gap card","future_state":"Half the exposed machines covered","measure":"The Part 2 count, recounted"},{"title":"Phase 3, weeks 9 to 12","problem":"The third gap area","action":"Its first move across every site","capability":"from the gap card","future_state":"Every machine blocks unknown programs by default","measure":"The Part 2 count at or near zero"}]}};
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function $(id){return document.getElementById(id);}
+function fmt(n){n=Math.round(n);return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function one(n){return (Math.round(n*10)/10).toFixed(1);}
+function isNum(v){return typeof v==="number"&&isFinite(v);}
+
+var AREAS = SPEC.areas;
+var BANDS = SPEC.bands.slice().sort(function(a,b){return a.min-b.min;});
+var QUESTIONS = SPEC.questions;
+var GAPLINE = SPEC.gap_rule.threshold;
+var MODULES = {};
+SPEC.capabilities.forEach(function(c){MODULES[c.id]={n:c.name,d:c.description,src:c.source,cv:c.caveat};});
+var SEATS = {};
+SPEC.seats.forEach(function(s){SEATS[s.id]=s;});
+var SECTOR = {
+  smb:"Most of these machines sit in small and mid sized businesses, where one person often does everything and nobody has time for a flood of approval requests. That makes the Who says yes area matter more than it looks.",
+  edu:"Most of these machines sit in schools, where shared machines, students and USB sticks make the side doors the area to watch first.",
+  gov:"Most of these machines sit in state or local government, where the main security product is often set by a contract you cannot change. That is exactly where a layer that sits alongside it fits.",
+  mix:"These machines span businesses, schools and government, so one policy will not fit all of them. Expect the approval list to differ by site."
+};
+var WHO = {
+  "Allow by default":"Fleets that rely on the main security product alone and have never switched on any form of blocking.",
+  "Platform only":"Fleets with a good main product, kept up to date, where nothing yet stops a program before it starts.",
+  "Second layer started":"Fleets that have trialled or partly rolled out a block, usually on the easiest sites first.",
+  "Run only what you trust":"Fleets where default deny is simply how machines are set up, side doors included."
+};
+var PLAN_SHARE=[0.10,0.50,1.00];
+var PLAN_WEEKS=[[1,4],[5,8],[9,12]];
+
+var STATE = {answers:{}, typed:{}, idx:0, lead:{}, lev:{}, seen:false};
+
+function q(id){for(var i=0;i<QUESTIONS.length;i++){if(QUESTIONS[i].id===id)return QUESTIONS[i];}return null;}
+function isNS(o){return !!o && /not sure/i.test(o.text);}
+function chosen(id){var Q=q(id);var i=STATE.answers[id];if(!Q||i===undefined||i===null)return null;return Q.options[i]||null;}
+function typedNum(id){var t=STATE.typed[id];if(!t)return null;var m=String(t).replace(/,/g,"").match(/\d+(\.\d+)?/);if(!m)return null;var n=parseFloat(m[0]);return n>0?n:null;}
+function areaOf(id){for(var i=0;i<AREAS.length;i++){if(AREAS[i].id===id)return AREAS[i];}return null;}
+
+/* ------------------------------------------------------------------ model */
+function buildModel(){
+  var seatO=chosen("seat"); var seat=seatO?seatO.value:"msp";
+  var sectorO=chosen("sector"); var sector=sectorO?sectorO.value:null;
+  var goalO=chosen("goal"); var goal=goalO?goalO.value:null;
+  var timingO=chosen("timing");
+  var notSure=[];
+  QUESTIONS.forEach(function(Q){var o=chosen(Q.id);if(isNS(o))notSure.push(Q.prompt);});
+
+  var areas=AREAS.map(function(A){
+    var rows=[];
+    QUESTIONS.forEach(function(Q){
+      if(Q.type!=="scored"||Q.area!==A.id)return;
+      var o=chosen(Q.id); var sc=(o&&isNum(o.score))?o.score:null;
+      rows.push({qid:Q.id,question:Q.prompt,answer:o?o.text:(STATE.typed[Q.id]?"Answered in own words only":"Not answered"),typed:STATE.typed[Q.id]||"",score:sc,ns:isNS(o)});
+    });
+    var v=rows.filter(function(r){return isNum(r.score);}).map(function(r){return r.score;});
+    var s=v.length?Math.round(v.reduce(function(a,b){return a+b;},0)/v.length*10)/10:null;
+    return {id:A.id,name:A.name,what:A.what,low:A.anchor_1,high:A.anchor_10,score:s,scored:v.length>0,rows:rows};
+  });
+
+  var scored=areas.filter(function(a){return a.score!==null;});
+  var basis=null,band=null,weakest=null,toNext=null,next=null;
+  if(scored.length){
+    weakest=scored.reduce(function(a,b){return b.score<a.score?b:a;});
+    basis=weakest.score;
+    BANDS.forEach(function(b){if(basis>=b.min&&basis<=b.max)band=b;});
+    var bi=BANDS.indexOf(band);
+    if(bi<BANDS.length-1){next=BANDS[bi+1];toNext=Math.round((next.min-basis)*10)/10;}
+  }
+  var overall=scored.length?Math.round(scored.reduce(function(a,b){return a+b.score;},0)/scored.length*10)/10:null;
+
+  var gaps=[];
+  areas.forEach(function(a){a.rows.forEach(function(r,ri){
+    if(isNum(r.score)&&r.score<GAPLINE){
+      var Q=q(r.qid);
+      gaps.push({qid:r.qid,area:a.name,areaId:a.id,question:r.question,answer:r.answer,typed:r.typed,score:r.score,severity:r.score<4?"high":"medium",fix:Q.fix,ordinal:ri});
+    }
+  });});
+  gaps.sort(function(x,y){return x.score-y.score||AREAS.indexOf(areaOf(x.areaId))-AREAS.indexOf(areaOf(y.areaId));});
+
+  /* signature: machines x share */
+  var eo=chosen("endpoints"), uo=chosen("unknown");
+  var tn=typedNum("endpoints");
+  var E=tn!==null?tn:(eo&&isNum(eo.value)?eo.value:null);
+  var share=(uo&&isNum(uo.value))?uo.value:null;
+  var missing=[];
+  if(E===null)missing.push("how many machines you look after");
+  if(share===null)missing.push("what happens when an unknown program tries to run");
+  var sigVal=missing.length?null:Math.round(E*share);
+  var signature={label:SPEC.signature.label,unit:"machines",value:sigVal,suppressed:sigVal===null,missing:missing,
+    machines:E,share:share,typedMachines:tn!==null,machinesAnswer:eo?eo.text:(tn!==null?"typed":""),
+    working:sigVal===null?"":fmt(E)+" × "+Math.round(share*100)+"% = "+fmt(sigVal)};
+
+  /* plan */
+  var gapAreas=[];
+  gaps.forEach(function(g){if(gapAreas.indexOf(g.areaId)<0)gapAreas.push(g.areaId);});
+  var goalFired=false,goalHasGap=goal?gapAreas.indexOf(goal)>=0:false;
+  if(goalHasGap&&gapAreas[0]!==goal){gapAreas.splice(gapAreas.indexOf(goal),1);gapAreas.unshift(goal);goalFired=true;}
+  var phases=gapAreas.slice(0,3).map(function(aid,i){
+    var g=gaps.filter(function(x){return x.areaId===aid;})[0];
+    return {area:areaOf(aid).name,areaId:aid,gap:g,weeks:PLAN_WEEKS[i],share:PLAN_SHARE[i],
+      why:i===0?(goalFired?"Your goal points here, so it goes first even though another area holds a lower single answer.":"This area holds the worst single answer in the report."):"Next worst single answer, after the phase before it."};
+  });
+  var later=gapAreas.slice(3).map(function(aid){return areaOf(aid).name;});
+
+  var pain=null;
+
+  var m={seat:seat,seatLabel:SEATS[seat]?SEATS[seat].label:"",sector:sector,goal:goal,goalText:goalO?goalO.text:"",goalTyped:STATE.typed.goal||"",
+    timing:timingO?timingO.value:null,timingText:timingO?timingO.text:"",
+    areas:areas,overall:overall,weakest:weakest,
+    verdict:{rule:"weakest_area",basis:basis,band:band,toNext:toNext,next:next},
+    gaps:gaps,notSure:notSure,signature:signature,
+    plan:{phases:phases,later:later,goalFired:goalFired,goalHasGap:goalHasGap},pain:pain};
+  m.receipts=receipts(m);
+  m.fit=fitRead(m);
+  return m;
+}
+
+function receipts(m){
+  var out=[];
+  QUESTIONS.forEach(function(Q){
+    var o=chosen(Q.id); var t=STATE.typed[Q.id];
+    if(!o&&!t)return;
+    var ans=o?o.text:"(own words) "+t; var eff="";
+    if(Q.type==="persona"){eff="Set the seat this report is written from: the Read from your seat card in Part 1 and the next step at the end.";}
+    else if(Q.type==="context"){eff="Set the sector note in Part 1 and the risk read in Part 3. Did not affect any score.";}
+    else if(Q.type==="sizing"){
+      if(isNS(o)&&!typedNum(Q.id))eff="Came back as Not sure, so no count is printed in Part 2 and this is named as the missing figure.";
+      else eff=(typedNum(Q.id)!==null?"Your typed figure of "+fmt(typedNum(Q.id))+" was used":"Supplied the working figure of "+fmt(o.value))+" machines multiplied in Part 2. Also feeds the internal follow up priority.";
+    }
+    else if(Q.type==="scored"){
+      var a=areaOf(Q.area); var rows=m.areas.filter(function(x){return x.id===Q.area;})[0].rows;
+      var ord=["first","second","third","fourth"][rows.map(function(r){return r.qid;}).indexOf(Q.id)];
+      if(!o){eff="Answered in your own words only, so it carries no score in "+a.name+". Your words are kept in this receipt.";}
+      else if(isNS(o)){eff="Came back as Not sure, so the "+ord+" row of "+a.name+" carries no score and is listed in Part 1 as something you could not answer"+(Q.id==="unknown"?", and no count is printed in Part 2.":".");}
+      else{
+        var g=o.score<GAPLINE;
+        eff="Scored "+a.name+" at "+one(o.score)+" on its "+ord+" row, "+(g?"under the gap line, so it has a card in Part 3.":"at or above the gap line, so no card.")+(Q.id==="unknown"?" Also set the "+Math.round(o.value*100)+"% share used in the Part 2 count.":"");
+      }
+    }
+    else if(Q.type==="goal"){eff=m.plan.goalFired?"Promoted "+areaOf(m.goal).name+" to the top of the plan in Part 4.":(m.plan.goalHasGap?"Pointed at "+areaOf(m.goal).name+", which already leads the plan in Part 4.":"Pointed at an area with no gap, so Part 4 says so rather than promoting it.");}
+    else if(Q.type==="qualification"){eff="Sets how soon PC Matic follows up. Did not affect any score or any part of this report.";}
+    out.push({qid:Q.id,question:Q.prompt,answer:ans,typed:o&&t?t:"",effect:eff});
+  });
+  return out;
+}
+
+/* internal lead score. Never rendered to the respondent. */
+function fitRead(m){
+  var pts=0,reasons=[];
+  var b=m.verdict.basis;
+  var sev=b===null?0:(b<4?30:b<6?20:b<8?10:0); pts+=sev; reasons.push("Severity "+sev+": weakest area "+(b===null?"unscored":one(b)));
+  var v=m.signature.value;
+  var sc=v===null?0:(v>=1000?25:v>=100?15:v>0?5:0); pts+=sc; reasons.push("Exposure "+sc+": "+(v===null?"count suppressed":fmt(v)+" machines would run an unknown program"));
+  var st=m.seat==="msp"?20:10; pts+=st; reasons.push("Seat "+st+": "+(m.seat==="msp"?"MSP owner, the channel PC Matic is building":"in house IT lead"));
+  var tm=m.timing==="now"?15:m.timing==="year"?8:0; pts+=tm; reasons.push("Timing "+tm+": "+(m.timingText||"not given"));
+  var fo=chosen("replace"); var ft=(fo&&fo.score>=9)?10:0; pts+=ft; reasons.push("Fit "+ft+": "+(fo?fo.text:"not given"));
+  var bands=SPEC.lead_score.bands.slice().sort(function(a,b){return b.min-a.min;});
+  var band=bands.filter(function(x){return pts>=x.min;})[0];
+  return {points:pts,band:band.name,reasons:reasons,motion:band.motion};
+}
+
+/* ------------------------------------------------------------------ report */
+function bandStrip(m){
+  var h='<div class="strip">';
+  BANDS.forEach(function(b){
+    var you=m.verdict.band===b;
+    h+='<div class="rung'+(you?' you':'')+'"><span class="rg">'+(b.min===0?"Under 4":b.max===10?"8 or above":b.min+" to "+b.max)+'</span><b>'+esc(b.name)+'</b>'+esc(b.meaning)+(you?'<br><span class="youtag">YOU · '+one(m.verdict.basis)+'</span>':'')+'</div>';
+  });
+  return h+'</div>';
+}
+
+function partHead(id,n,title,lede){
+  return '<section class="part" id="'+id+'"><div class="wrap"><div class="plabel">Part '+n+'</div><h2>'+title+'</h2><p class="lede">'+lede+'</p>';
+}
+
+function drawReport(m){
+  var L=STATE.lead||{}; var name=((L.first||"")+" "+(L.last||"")).trim()||"You"; var org=L.org||"your organisation";
+  var today=new Date(); var ds=today.getDate()+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][today.getMonth()]+" "+today.getFullYear();
+  var ref="SLC"+(String(org).replace(/[^A-Za-z]/g,"").toUpperCase()+"PCM").slice(0,3)+String((String(org).length*37+today.getDate())%90+10);
+  var sig=m.signature; var band=m.verdict.band; var seat=SEATS[m.seat]||SEATS.msp;
+  var h="";
+
+  /* header */
+  h+='<div class="rhead"><div class="wrap">';
+  h+='<div class="eyebrow">The Second Layer Check · '+esc(ref)+'</div>';
+  h+='<h1>Your Second Layer Check</h1>';
+  h+='<p class="prep">Prepared for '+esc(name)+' at '+esc(org)+' · '+esc(seat.label)+' · '+ds+'</p>';
+  if(band){
+    h+='<div class="scoreline"><div class="bigscore">'+one(m.verdict.basis)+'<small>of 10 · weakest area</small></div><div><div class="vname">'+esc(band.name)+'</div><p style="margin:0;color:#dfe3e7">'+esc(band.meaning)+' The verdict follows your weakest area, '+esc(m.weakest.name)+', because a blocked program can still get in through whichever area is most open.</p></div></div>';
+  } else {
+    h+='<div class="scoreline"><div class="bigscore">n/a<small>of 10 · weakest area</small></div><div><div class="vname">No verdict yet</div><p style="margin:0;color:#dfe3e7">Every scored question came back Not sure, so there is no weakest area to set a verdict from. That is a finding in itself: the report below names what nobody could answer.</p></div></div>';
+  }
+  h+=bandStrip(m);
+  h+='<p class="hnote">All four bands are shown. Your place is set by your weakest area'+(m.verdict.toNext!==null?', and you are '+one(m.verdict.toNext)+' away from '+esc(m.verdict.next.name):'')+'. The fuller version is in Part 1.</p>';
+  h+='<p class="hnote">Every part opens with one plain sentence naming what it is and what unit it works in, so anyone can drop in anywhere.</p>';
+  h+='</div></div>';
+
+  /* walkthrough */
+  h+='<div class="wrap"><div class="walk noprint">';
+  h+='<button class="wc" data-go="p1"><span class="k">PART 1 · 2 MIN</span><b>The diagnosis</b>Your verdict, the four areas and every answer under them.</button>';
+  h+='<button class="wc" data-go="p2"><span class="k">PART 2 · 1 MIN</span><b>The count</b>The machines that would run an unknown program, with the sum.</button>';
+  h+='<button class="wc" data-go="p3"><span class="k">PART 3 · 3 MIN</span><b>The fix map</b>Each gap as a card, worst first, with what closes it.</button>';
+  h+='<button class="wc" data-go="p4"><span class="k">PART 4 · 2 MIN</span><b>The plan</b>Up to three moves over 90 days, in a printed order.</button>';
+  h+='<button class="wc" data-go="p5"><span class="k">PART 5 · 1 MIN</span><b>The receipts</b>Every answer and what it changed.</button>';
+  h+='</div><p class="fine">About 9 minutes end to end. Nothing is hidden behind a summary: every figure is worked in the part it belongs to.</p></div>';
+
+  /* PART 1 */
+  h+=partHead("p1",1,"The diagnosis","This part works at the level of the four areas. Each area is scored out of ten from the two answers listed under it, and the verdict comes from the lowest area.");
+  h+='<div class="box"><h3>Your diagnosis in 15 seconds</h3><ul>';
+  h+='<li>'+(sig.value!==null?'<b>'+fmt(sig.value)+' machines</b> would run a program nobody has seen before.':'No count printed: '+esc(sig.missing.join(" and "))+' came back Not sure.')+'</li>';
+  if(band)h+='<li>Your weakest area is <b>'+esc(m.weakest.name)+'</b> at '+one(m.weakest.score)+', which puts you in <b>'+esc(band.name)+'</b>.</li>';
+  h+='<li><b>'+m.gaps.length+'</b> '+(m.gaps.length===1?'answer sits':'answers sit')+' under the gap line, each with a card in Part 3.</li>';
+  if(m.notSure.length)h+='<li><b>'+m.notSure.length+'</b> '+(m.notSure.length===1?'question':'questions')+' came back Not sure. Not knowing is a finding, and those rows carry no score.</li>';
+  if(m.goalText)h+='<li>You said you most want to: <b>'+esc(m.goalText)+'</b>.</li>';
+  h+='</ul></div>';
+  h+='<div class="tiles">';
+  h+='<div class="tile"><b>'+(sig.machines!==null?fmt(sig.machines):"n/a")+'</b><span>Machines you look after. Your answer: '+esc(sig.typedMachines?"your typed figure":(sig.machinesAnswer||"Not sure"))+'.</span></div>';
+  h+='<div class="tile"><b>'+(sig.share!==null?Math.round(sig.share*100)+"%":"n/a")+'</b><span>Share of those machines where an unknown program runs, from your answer on what happens.</span></div>';
+  h+='<div class="tile"><b>'+(m.overall!==null?one(m.overall):"n/a")+'</b><span>Average of the four areas out of 10, for context. The verdict uses the weakest, not this.</span></div>';
+  h+='</div>';
+  h+='<div class="seatcard"><h3>Read from your seat: '+esc(seat.label)+'</h3><p>'+esc(seat.read)+'</p><p><b>Who asks you the hard question:</b> '+esc(seat.other)+'</p>'+(m.sector?'<p style="margin-bottom:0">'+esc(SECTOR[m.sector])+'</p>':'')+'</div>';
+  /* The four areas: compact, no bars */
+  h+='<h3 style="margin-top:28px">The four areas</h3><p class="fine">Scores are out of 10. <b>Gap</b> marks an answer under the gap line of '+GAPLINE+', which has its own card in Part 3. <b>n/a</b> means Not sure: no score, never counted as zero.</p><div class="areas">';
+  m.areas.forEach(function(a){
+    var ab=null; if(a.score!==null)BANDS.forEach(function(b){if(a.score>=b.min&&a.score<=b.max)ab=b;});
+    h+='<div class="acard"><div class="ahead"><h4>'+esc(a.name)+'</h4><span class="sc">'+(a.score!==null?one(a.score):'n/a')+'</span></div>';
+    h+='<div class="aband">'+(ab?'In the '+esc(ab.name)+' band':'Not scored')+'</div><p class="awhat">'+esc(a.what)+'</p><div class="anch"><b>A 1 looks like:</b> '+esc(a.low)+'<br><b>A 10 looks like:</b> '+esc(a.high)+'</div>';
+    a.rows.forEach(function(r){
+      var g=isNum(r.score)&&r.score<GAPLINE;
+      h+='<div class="arow"><span class="aans"><small>'+esc(r.question)+'</small>'+esc(r.answer)+'</span><span class="ascore">'+(isNum(r.score)?one(r.score):'n/a')+(g?' <em class="gchip">Gap</em>':'')+'</span></div>';
+    });
+    h+='</div>';
+  });
+  h+='</div>';
+  if(m.plan.phases.length){var f=m.plan.phases[0].gap;h+='<div class="move"><b>Start here, your first move: '+esc(f.fix.plan)+'</b><br>'+esc(f.fix.first)+' Part 4 sets out what delivers it and when.</div>';}
+  else h+='<div class="move"><b>Start here, your first move:</b> nothing sits under the gap line, so there is no first fix. Recount in a quarter, and check the Not sure rows if there are any.</div>';
+  h+='<p class="handoff">Part 2 turns two of your answers into one count.</p></div></section>';
+
+  /* PART 2 */
+  h+=partHead("p2",2,"The count","This part works in machines. It multiplies two of your answers to count the machines that would run a program nobody has seen before, and shows the sum.");
+  if(sig.value!==null){
+    h+='<div class="sum">';
+    h+='<div class="sumrow"><div>We asked how many Windows machines you look after. You answered <b>'+esc(sig.typedMachines?"with a typed figure":sig.machinesAnswer)+'</b>'+(sig.typedMachines?'':', and we use '+fmt(sig.machines)+' as the working figure for that band')+'.</div><b>'+fmt(sig.machines)+'</b></div>';
+    h+='<div class="sumrow"><div>We asked what happens when a program nobody has seen before tries to run. You answered <b>'+esc(chosen("unknown").text)+'</b>, which we read as it running on this share of machines.</div><b>× '+Math.round(sig.share*100)+'%</b></div>';
+    h+='<div class="sumrow"><div>Machines that would run it</div><b>= '+fmt(sig.value)+'</b></div></div>';
+    h+='<div class="dark"><div class="fig" id="sigFig">'+fmt(sig.value)+'</div><p style="margin:8px 0 0">machines would run a program nobody has seen before. Both figures in that sum are yours.</p></div>';
+    h+='<h3>Levers</h3><p class="fine">These are the answers you gave. Move them and the count, and the chart in Part 4, recompute. There is no assumption of ours in this number, which is the point: you can defend every part of it.</p>';
+    h+='<div class="lever"><label for="levE">Machines you look after</label><input type="range" id="levE" min="0" max="'+Math.max(200,Math.round(sig.machines*2))+'" step="'+(sig.machines>2000?50:5)+'" value="'+sig.machines+'"><output id="levEo">'+fmt(sig.machines)+'</output></div>';
+    h+='<div class="lever"><label for="levS">Share where it runs</label><input type="range" id="levS" min="0" max="100" step="5" value="'+Math.round(sig.share*100)+'"><output id="levSo">'+Math.round(sig.share*100)+'%</output></div>';
+    h+='<button class="btn ghost noprint" id="levReset">Reset to your answers</button>';
+  } else {
+    h+='<div class="box"><h3>No count printed</h3><p style="margin:0">The count needs two answers and '+esc(sig.missing.join(" and "))+' came back Not sure. We will not put a planning figure in its place. Find that out and run the check again, and the count appears here with its sum.</p></div>';
+  }
+  h+='<div class="box"><h3>What is deliberately not in this count</h3><ul><li>Macs, phones and tablets. The count covers the Windows machines you told us about.</li><li>Programs already running. The count is about the next new program, not what is installed today.</li><li>How good your current security product is. It may well catch the program after it runs; this counts the machines where it gets to run first.</li><li>The side doors. Scripts, macros, remote desktop and USB are scored in Part 1, not counted here.</li></ul></div>';
+  h+='<p class="handoff">Part 3 takes each answer under the gap line and says what closes it.</p></div></section>';
+
+  /* PART 3 */
+  h+=partHead("p3",3,"The fix map","This part works at the level of single answers. Each answer under the gap line gets one card, worst first, saying why it was flagged, why it hurts and what closes it.");
+  h+='<h3>What PC Matic offers that bears on these gaps</h3><div class="mods">';
+  SPEC.capabilities.forEach(function(c){h+='<div class="mod"><b>'+esc(c.name)+'</b>'+esc(c.description)+'<div class="cv">Caveat: '+esc(c.caveat)+'</div></div>';});
+  h+='</div>';
+  var ro=chosen("replace");
+  h+='<div class="hand"><b>PC Matic\'s own offer.</b> PC Matic runs a free trial for MSPs and for PC Matic Pro. This report does not replace that. It tells you where to point it: at the gap cards below, starting with the first.</div>';
+  h+='<div class="hand"><b>Your risk read and what runs today.</b> '+(m.sector?esc(SECTOR[m.sector])+' ':'')+(ro?'On replacing anything you said: "'+esc(ro.text)+'". ':'')+'Nothing here assumes a rip and replace. PC Matic states its allowlisting layers alongside an existing endpoint security product, so your current product stays.</div>';
+  h+='<p><b>What counts as a gap:</b> '+esc(SPEC.gap_rule.statement)+'</p>';
+  if(!m.gaps.length)h+='<div class="box"><h3>No gaps</h3><p style="margin:0">Nothing you answered sits under the gap line. That is a strong result, and there is nothing here to sell you.</p></div>';
+  m.gaps.forEach(function(g,i){
+    var own=g.fix.owner==="none"?"Nothing PC Matic sells":MODULES[g.fix.owner].n;
+    h+='<div class="gap"><span class="gtag">GAP '+(i+1)+' · '+(g.severity==="high"?"under 4":"under the gap line")+'</span><h3>'+esc(g.fix.plan)+'</h3>';
+    if(g.typed)h+='<div class="words">In your own words: "'+esc(g.typed)+'"</div>';
+    h+='<dl class="gf">';
+    h+='<dt>What you told us</dt><dd>'+esc(g.answer)+'</dd>';
+    h+='<dt>In answer to</dt><dd>'+esc(g.question)+'</dd>';
+    h+='<dt>Where this showed up</dt><dd>'+esc(g.area)+'</dd>';
+    h+='<dt>Score</dt><dd>'+one(g.score)+' of 10</dd>';
+    h+='<dt>Why this was flagged</dt><dd>'+esc(g.fix.why_flagged)+'</dd>';
+    h+='<dt>Why it hurts</dt><dd>'+esc(g.fix.hurts)+'</dd>';
+    h+='<dt>The fix</dt><dd>'+esc(g.fix.fix)+'</dd>';
+    h+='<dt>Who or what owns it</dt><dd>'+esc(own)+'</dd>';
+    h+='<dt>Why this closes it</dt><dd>'+esc(g.fix.closes)+'</dd>';
+    h+='<dt>What good looks like</dt><dd>'+esc(g.fix.good)+'</dd></dl></div>';
+  });
+  h+='<p class="handoff">Part 4 puts these into an order you can start on Monday.</p></div></section>';
+
+  /* PART 4 */
+  h+=partHead("p4",4,"The plan","This part works in weeks. It takes up to three areas that hold a gap and orders them over 90 days, by a rule printed below.");
+  if(m.goalText){h+='<div class="box"><h3>Your goal</h3><p style="margin:0">"'+esc(m.goalText)+'"</p>'+(m.goalTyped?'<p style="margin:8px 0 0">In your own words: "'+esc(m.goalTyped)+'"</p>':'')+'</div>';}
+  h+='<p><b>The order rule:</b> moves run from the area holding the worst single answer. One exception: the area your goal points at goes first, if it holds a gap. ';
+  if(m.goal){h+=m.plan.goalFired?'The exception fired here: your goal moved '+esc(areaOf(m.goal).name)+' to the top.':(m.plan.goalHasGap?'Your goal area already holds the worst answer, so the exception was not needed.':'Your goal points at '+esc(areaOf(m.goal).name)+', which holds no gap, so nothing was promoted.');}
+  h+='</p>';
+  if(!m.plan.phases.length){h+='<div class="box"><h3>No plan to print</h3><p style="margin:0">No area holds a gap, so there is no honest plan to give you. We would rather say that than invent one.</p></div>';}
+  m.plan.phases.forEach(function(p,i){
+    var own=p.gap.fix.owner==="none"?"Nothing PC Matic sells: this is an account change on your side":MODULES[p.gap.fix.owner].n;
+    h+='<div class="phase"><span class="pt">PHASE '+(i+1)+' · WEEKS '+p.weeks[0]+' TO '+p.weeks[1]+'</span><h3 style="margin-top:10px">'+esc(p.gap.fix.plan)+'</h3><p style="margin:4px 0"><b>Area:</b> '+esc(p.area)+' · <b>Delivered by:</b> '+esc(own)+'</p><p style="margin:4px 0">'+esc(p.gap.fix.first)+'</p>'+(sig.value!==null?'<p style="margin:4px 0"><b>Rollout alongside it:</b> '+Math.round(p.share*100)+'% of the counted machines on default deny by week '+p.weeks[1]+' (planning assumption).</p>':'')+'<p class="fine" style="margin:6px 0 0">Why it sits here: '+esc(p.why)+'</p></div>';
+  });
+  if(m.plan.later.length)h+='<p>'+esc(m.plan.later.join(" and "))+' also '+(m.plan.later.length===1?'holds':'hold')+' a gap. Not dropped, just later: start it once phase three is running.</p>';
+  if(sig.value!==null&&m.plan.phases.length){
+    h+='<h3>The count over 90 days</h3><p class="fine">Drawn from your own count. The 10%, 50% and 100% rollout steps are our planning assumption, not your number and not a promise.</p><div id="chartHost"></div>';
+  }
+  if(m.plan.phases.length)h+='<div class="move"><b>Start smaller than the plan.</b> '+esc(m.plan.phases[0].gap.fix.first)+'</div>';
+  h+='<p class="handoff">Part 5 shows that every answer you gave did something.</p></div></section>';
+
+  /* PART 5 */
+  h+=partHead("p5",5,"The receipts","This part works one answer at a time. Every question you answered, what you said, and exactly what it changed in this report.");
+  h+='<div class="rc h"><div>Question</div><div>Your answer</div><div>What it changed</div></div>';
+  m.receipts.forEach(function(r){h+='<div class="rc"><div>'+esc(r.question)+'</div><div>'+esc(r.answer)+(r.typed?'<br><i>"'+esc(r.typed)+'"</i>':'')+'</div><div>'+esc(r.effect)+'</div></div>';});
+  h+='<div class="rc"><div>Your name, email and organisation</div><div>Asked last</div><div>Put a name on the front page. Changed nothing else.</div></div>';
+  h+='<p style="font-weight:800;margin-top:18px">Nothing you told us was decorative.</p></div></section>';
+
+  /* APPENDIX */
+  h+='<section class="part" id="apx"><div class="wrap"><div class="plabel">Appendix</div><h2>How to read this report</h2><p class="lede">Written for whoever this was forwarded to.</p><dl class="apx">';
+  var apx=[["The Second Layer Check","A short set of questions about how a fleet of Windows machines handles a program nobody has seen before. Built for PC Matic. It scores, counts and names gaps from the answers alone; it installs and scans nothing."],
+  ["Second layer","Something that decides whether a program may run at all, sitting alongside the main security product, which watches what programs do once they run."],
+  ["Default deny, or allowlisting","Only programs on a known good list may run. Anything else is blocked until someone approves it."],
+  ["The five parts","1 the diagnosis, 2 the count, 3 the fix map, 4 the plan, 5 the receipts."],
+  ["The four areas","What runs by default; Who says yes; The side doors (scripts, macros, remote desktop, USB); Room for a second layer."],
+  ["Scoring","Every answer maps to a fixed score out of 10. An area is the average of its answered rows, to one decimal. Not sure scores nothing and is never counted as zero."],
+  ["The verdict and the bands","The verdict follows the weakest area. Under 4: Allow by default. 4 to 6: Platform only. 6 to 8: Second layer started. 8 or above: Run only what you trust. A score on a boundary takes the higher band."],
+  ["The gap rule",SPEC.gap_rule.statement],
+  ["The count","Machines you look after multiplied by the share where an unknown program runs. Both from your answers. Band answers use a working figure that is printed in Part 2."],
+  ["Assumptions","One only: the 10%, 50% and 100% rollout steps in the Part 4 chart. It is labelled where it appears and touches nothing else."],
+  ["EDR, RDP, MSP","Endpoint detection and response, the main security product type. Remote desktop protocol. Managed service provider."]];
+  apx.forEach(function(a){h+='<dt>'+esc(a[0])+'</dt><dd>'+esc(a[1])+'</dd>';});
+
+  h+='</dl></div></section>';
+
+  /* RIBBON */
+  var cta=m.seat==="it"?{t:"Schedule a Demo",u:"https://www.pcmatic.com/contact/?type=demo",s:"PC Matic's own front door for IT teams: a demo on your machines, starting with the first card in Part 3."}:{t:"Start Free Trial",u:"https://www.pcmatic.com/contact/default.asp?customerType=msp&type=trial",s:"PC Matic's own MSP free trial, pointed at one client site and the first card in Part 3."};
+  h+='<div class="ribbon"><div class="wrap"><div class="eyebrow">The next step</div><h2>'+esc(cta.t)+'</h2><p style="color:#dfe3e7;margin:0">'+esc(cta.s)+'</p><div class="acts noprint"><a class="btn" href="'+cta.u+'" target="_blank" rel="noopener">'+esc(cta.t)+'</a><button class="btn ghost" id="dlBtn2">Download this report</button><button class="btn ghost" id="mailBtn">Email it</button><button class="btn ghost" id="againBtn">Start again</button></div></div></div>';
+  h+='<div class="foot"><div class="wrap"><p>Every score, count and gap in this report comes from the answers given. Nothing was scanned or installed, and no money figure, vendor comparison or industry average is used. PC Matic product descriptions come from pcmatic.com.</p><p id="repDeliver">'+esc(deliveryText())+'</p><p><b>PC MATIC</b> · Cybersecurity Made in the USA · Prepared '+ds+' · Built for PC Matic</p></div></div>';
+
+  $("reportBody").innerHTML=h;
+  wireReport(m);
+}
+
+function chartSvg(val){
+  var W=720,H=240,pad=46; var pts=[0,4,8,12].map(function(w,i){return {w:w,v:i===0?val:Math.round(val*(1-PLAN_SHARE[i-1]))};});
+  var mx=Math.max(val,1);
+  function X(w){return pad+(W-pad*2)*w/12;} function Y(v){return H-pad-(H-pad*2)*v/mx;}
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Machines that would run an unknown program, week 0 to week 12">';
+  s+='<line x1="'+pad+'" y1="'+(H-pad)+'" x2="'+(W-pad)+'" y2="'+(H-pad)+'" stroke="#dae1e7" stroke-width="2"/>';
+  var d=pts.map(function(p,i){return (i?"L":"M")+X(p.w)+" "+Y(p.v);}).join(" ");
+  s+='<path d="'+d+'" fill="none" stroke="#232323" stroke-width="4"/>';
+  pts.forEach(function(p){s+='<circle cx="'+X(p.w)+'" cy="'+Y(p.v)+'" r="7" fill="'+(p.v===0?"#fff":"#232323")+'" stroke="#1f7a4a" stroke-width="3"/><text x="'+X(p.w)+'" y="'+(Y(p.v)-14)+'" text-anchor="middle" font-size="16" font-weight="800" fill="#232323">'+fmt(p.v)+'</text><text x="'+X(p.w)+'" y="'+(H-pad+24)+'" text-anchor="middle" font-size="14" fill="#5b6470">week '+p.w+'</text>';});
+  return s+'</svg>';
+}
+
+function wireReport(m){
+  var sig=m.signature;
+  function upd(){
+    var E=STATE.lev.E,S=STATE.lev.S; var v=Math.round(E*S/100);
+    $("levEo").innerHTML=fmt(E); $("levSo").innerHTML=S+"%"; $("sigFig").innerHTML=fmt(v);
+    var ch=$("chartHost"); if(ch)ch.innerHTML=chartSvg(v);
+  }
+  if(sig.value!==null){
+    STATE.lev={E:sig.machines,S:Math.round(sig.share*100)};
+    var ch=$("chartHost"); if(ch&&m.plan.phases.length)ch.innerHTML=chartSvg(sig.value);
+    $("levE").addEventListener("input",function(e){STATE.lev.E=+e.target.value;upd();});
+    $("levS").addEventListener("input",function(e){STATE.lev.S=+e.target.value;upd();});
+    $("levReset").addEventListener("click",function(){STATE.lev={E:sig.machines,S:Math.round(sig.share*100)};$("levE").value=sig.machines;$("levS").value=STATE.lev.S;upd();});
+  }
+  ["dlBtn2"].forEach(function(id){$(id).addEventListener("click",download);});
+  $("againBtn").addEventListener("click",restart);
+  $("mailBtn").addEventListener("click",function(){
+    var b="The Second Layer Check for "+(STATE.lead.org||"")+"\n\nVerdict: "+(m.verdict.band?m.verdict.band.name+" ("+one(m.verdict.basis)+" of 10, weakest area "+m.weakest.name+")":"no verdict")+"\nMachines that would run an unknown program: "+(sig.value!==null?fmt(sig.value):"not counted")+"\nGaps: "+m.gaps.length+"\n\nThe full report is the downloaded file.";
+    window.location.href="mailto:?subject="+encodeURIComponent("Our Second Layer Check")+"&body="+encodeURIComponent(b);
+  });
+  var gos=document.querySelectorAll("#reportBody [data-go]");
+  for(var i=0;i<gos.length;i++){gos[i].addEventListener("click",function(){var t=$(this.getAttribute("data-go"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});}
+}
+
+/* ------------------------------------------------------------------ delivery */
+var CONFIG={mode:"file",email:false,storage:"none"};
+function deliveryText(){
+  if(CONFIG.mode==="file")return "Nothing has left your browser. This page is running as a file on your machine, so your answers are kept here and nowhere else.";
+  if(CONFIG.storage==="none")return "Your answers are sent to PC Matic's copy of this page when you press See my report, but this server has nowhere to keep them, so they are not stored.";
+  return "When you press See my report, your answers and name are sent to the team that runs this page"+(CONFIG.email?" and emailed to them":"")+". Nothing else is collected.";
+}
+function applyDelivery(){var t=deliveryText();$("deliverLine").innerHTML=esc(t);$("homeDeliver").innerHTML=CONFIG.mode==="file"?"Your answers stay in your browser. Nothing is sent anywhere.":"Your answers stay in your browser until you ask for the report.";}
+function loadConfig(){
+  if(window.location.protocol==="file:"||typeof window.fetch!=="function"){applyDelivery();return;}
+  window.fetch("/api/config").then(function(r){return r.json();}).then(function(c){CONFIG={mode:"live",email:!!c.email_enabled,storage:c.storage||"none"};applyDelivery();}).catch(function(){applyDelivery();});
+}
+function leadPayload(m){
+  return {name:((STATE.lead.first||"")+" "+(STATE.lead.last||"")).trim(),org:STATE.lead.org,email:STATE.lead.email,seat:m.seatLabel,
+    verdict:m.verdict.band?m.verdict.band.name:"No verdict",headline:m.signature.value!==null?fmt(m.signature.value)+" machines would run an unknown program":"Count suppressed",
+    weakest:m.weakest?m.weakest.name:"",weakest_score:m.verdict.basis,overall:m.overall,signature_label:SPEC.signature.label,signature_value:m.signature.value,
+    goal:m.goalText,decider:m.timingText,gaps:m.gaps.map(function(g){return {area:g.area,question:g.question,answer:g.answer,score:g.score,severity:g.severity};}),
+    not_sure:m.notSure,answers:m.receipts.map(function(r){return {question:r.question,answer:r.answer,effect:r.effect};}),
+    meta:{sector:m.sector||"",typed_machines:m.signature.typedMachines?"yes":"no"},
+    fit_band:m.fit.band,fit_points:m.fit.points,fit_reasons:m.fit.reasons,fit_motion:m.fit.motion};
+}
+function sendLead(m){
+  if(CONFIG.mode==="file"||typeof window.fetch!=="function")return;
+  window.fetch("/api/lead",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(leadPayload(m))}).catch(function(){});
+}
+
+/* ------------------------------------------------------------------ flow */
+function show(id){["home","quiz","lead","report"].forEach(function(s){$(s).classList.toggle("hidden",s!==id);});
+  var rep=id==="report"; document.body.classList.toggle("inreport",rep); $("pnav").classList.toggle("hidden",!rep); $("tools").classList.toggle("hidden",!rep);
+  if(window.scrollTo)window.scrollTo(0,0);}
+var TOTAL=QUESTIONS.length+1;
+function renderQ(){
+  var Q=QUESTIONS[STATE.idx]; var n=STATE.idx+1;
+  $("qBar").style.width=Math.round(STATE.idx/TOTAL*100)+"%";
+  $("qCount").innerHTML="Question "+n+" of "+TOTAL;
+  var left=Math.max(1,Math.round((TOTAL-STATE.idx)*0.3)); $("qTime").innerHTML="About "+left+" minute"+(left===1?"":"s")+" left";
+  $("qArea").innerHTML=Q.area?esc(areaOf(Q.area).name):(Q.type==="sizing"?"The count":Q.type==="persona"?"About you":Q.type==="goal"?"Your goal":"Context");
+  $("qPrompt").innerHTML=esc(Q.prompt); $("qHelp").innerHTML=esc(Q.help||"");
+  var h=""; Q.options.forEach(function(o,i){var p=STATE.answers[Q.id]===i;h+='<button class="opt'+(isNS(o)?' ns':'')+(p?' picked':'')+'" data-i="'+i+'"><span>'+esc(o.text)+'</span>'+(p?'<span class="pill">Picked</span>':'')+'</button>';});
+  $("qOpts").innerHTML=h;
+  $("qOwn").value=STATE.typed[Q.id]||"";
+  $("qRule").innerHTML=Q.type==="sizing"?"If you type a figure, the typed figure wins over the band you tapped, because a typed number is a figure rather than a wording.":"If you tap an option and type as well, the tapped option sets the score and the plan order, and your words are what the report quotes.";
+  $("backBtn").style.visibility=STATE.idx>0?"visible":"hidden";
+  var bs=$("qOpts").querySelectorAll(".opt");
+  for(var i=0;i<bs.length;i++){bs[i].addEventListener("click",function(){
+    var k=+this.getAttribute("data-i"); STATE.answers[Q.id]=k; saveTyped(); renderQ();
+    setTimeout(next,380);
+  });}
+}
+function saveTyped(){var Q=QUESTIONS[STATE.idx];if(!Q)return;var v=($("qOwn").value||"").trim();if(v)STATE.typed[Q.id]=v;else delete STATE.typed[Q.id];}
+function next(){saveTyped();if(STATE.idx<QUESTIONS.length-1){STATE.idx++;renderQ();}else{show("lead");}}
+function cont(){saveTyped();var Q=QUESTIONS[STATE.idx];if(STATE.answers[Q.id]===undefined&&!STATE.typed[Q.id]){$("qHelp").innerHTML="Tap an option, type, or press Speak it to carry on.";return;}next();}
+function back(){saveTyped();if(STATE.idx>0){STATE.idx--;renderQ();}}
+function finish(){
+  var f=($("fFirst").value||"").trim(),l=($("fLast").value||"").trim(),e=($("fEmail").value||"").trim(),o=($("fOrg").value||"").trim();
+  if(!f||!l||!o){$("leadErr").innerHTML="Please fill in all four fields.";return;}
+  if(!/^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(e)){$("leadErr").innerHTML="That email address does not look right.";return;}
+  $("leadErr").innerHTML=""; STATE.lead={first:f,last:l,email:e,org:o};
+  var m=buildModel(); drawReport(m); sendLead(m); show("report");
+}
+function restart(){STATE.answers={};STATE.typed={};STATE.idx=0;STATE.lev={};STATE.lead={};show("home");}
+function download(){
+  try{var html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;var b=new Blob([html],{type:"text/html"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="second-layer-check-report.html";document.body.appendChild(a);a.click();document.body.removeChild(a);}catch(err){}
+}
+
+/* speech */
+var REC=null;
+function speak(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition; var btn=$("speakBtn");
+  if(!SR){btn.innerHTML="Speech not available here";return;}
+  if(REC){REC.stop();return;}
+  REC=new SR(); REC.lang="en-GB"; REC.interimResults=false;
+  btn.classList.add("live"); btn.innerHTML="Listening… tap to stop";
+  REC.onresult=function(ev){var t=ev.results[0][0].transcript;var box=$("qOwn");box.value=(box.value?box.value+" ":"")+t;saveTyped();};
+  REC.onend=function(){REC=null;btn.classList.remove("live");btn.innerHTML="Speak it";};
+  REC.start();
+}
+
+/* ------------------------------------------------------------------ hero */
+var SITES=["Dental practice","School office","County clerk","Law firm","Warehouse"];
+var HERO={n:0,pulse:0,narrow:false};
+var REDUCED=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function protectedSet(n){var set={},k=0;for(var mIdx=0;mIdx<8;mIdx++){for(var s=0;s<5;s++){if(k<n)set[s*8+mIdx]=1;k++;}}return set;}
+function tile(x,y,w,h,prot,label,flash){
+  var s='<g>';
+  if(prot){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#fff" stroke="#1f7a4a" stroke-width="2.5"/>';
+    if(h<45){s+='<path d="M'+(x+16)+' '+(y+8)+' l8 3 v5.5 c0 5.5 -3.5 8 -8 10 c-4.5 -2 -8 -4.5 -8 -10 v-5.5 z" fill="#5dcb83" stroke="#1f7a4a" stroke-width="1.5"/><text x="'+(x+w/2+11)+'" y="'+(y+h/2+4)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#1f7a4a">BLOCKED</text>';}
+    else{s+='<path d="M'+(x+w/2)+' '+(y+6)+' l9 3.5 v6 c0 6 -4 9 -9 11 c-5 -2 -9 -5 -9 -11 v-6 z" fill="#5dcb83" stroke="#1f7a4a" stroke-width="1.5"/><text x="'+(x+w/2)+'" y="'+(y+h-7)+'" text-anchor="middle" font-size="10" font-weight="800" fill="#1f7a4a">BLOCKED</text>';}}
+  else{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="#232323" opacity="'+(flash?0.55:1)+'"/><text x="'+(x+w/2)+'" y="'+(y+h/2+1)+'" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">RAN IT</text>';
+    s+='<text x="'+(x+w/2)+'" y="'+(y+h-7)+'" text-anchor="middle" font-size="9" fill="#c9ced4">'+label+'</text>';}
+  return s+'</g>';
+}
+function drawHero(){
+  var n=HERO.n, set=protectedSet(n), narrow=(window.innerWidth||1280)<620; HERO.narrow=narrow;
+  var s, ran=40-n, flash=HERO.pulse%2===1;
+  if(!narrow){
+    var W=960,H=440; s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Forty machines across five sites. '+ran+' ran an unknown program, '+n+' blocked it.">';
+    s+='<rect x="300" y="8" width="360" height="34" rx="17" fill="#fff6e8" stroke="#b45309" stroke-width="2"/><text x="480" y="30" text-anchor="middle" font-size="15" font-weight="800" fill="#232323">setup_update.exe · never seen before</text>';
+    SITES.forEach(function(site,si){
+      var y=62+si*66; var sr=0;
+      s+='<text x="10" y="'+(y+33)+'" font-size="15" font-weight="800" fill="#232323">'+site+'</text>';
+      for(var mi=0;mi<8;mi++){var id=si*8+mi;var p=!!set[id];if(!p)sr++;s+=tile(160+mi*86,y,76,54,p,"Desk "+(mi+1),flash&&!p);}
+      s+='<text x="'+(W-12)+'" y="'+(y+33)+'" text-anchor="end" font-size="14" font-weight="800" fill="'+(sr?"#232323":"#1f7a4a")+'">'+sr+' of 8 ran</text>';
+    });
+    s+='<g transform="translate(160,402)"><rect width="22" height="18" rx="4" fill="#232323"/><text x="30" y="14" font-size="13" fill="#232323">Solid: allow by default. It ran.</text><rect x="270" width="22" height="18" rx="4" fill="#fff" stroke="#1f7a4a" stroke-width="2.5"/><text x="300" y="14" font-size="13" fill="#232323">Outline with a shield: second layer. Blocked until approved.</text></g>';
+  } else {
+    var W2=360,H2=5*112+96; s='<svg viewBox="0 0 '+W2+' '+H2+'" role="img" aria-label="Forty machines across five sites. '+ran+' ran an unknown program, '+n+' blocked it.">';
+    s+='<rect x="20" y="6" width="320" height="30" rx="15" fill="#fff6e8" stroke="#b45309" stroke-width="2"/><text x="180" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#232323">setup_update.exe · never seen</text>';
+    SITES.forEach(function(site,si){
+      var y=50+si*112, sr=0, body="";
+      for(var mi=0;mi<8;mi++){var id=si*8+mi,p=!!set[id];if(!p)sr++;body+=tile(4+(mi%4)*89,y+22+Math.floor(mi/4)*44,82,38,p,"Desk "+(mi+1),flash&&!p);}
+      s+='<text x="4" y="'+(y+15)+'" font-size="14" font-weight="800" fill="#232323">'+site+'</text><text x="356" y="'+(y+15)+'" text-anchor="end" font-size="13" font-weight="800" fill="'+(sr?"#232323":"#1f7a4a")+'">'+sr+' of 8 ran</text>'+body;
+    });
+    var ly=50+5*112;
+    s+='<rect x="4" y="'+ly+'" width="20" height="16" rx="4" fill="#232323"/><text x="32" y="'+(ly+13)+'" font-size="13" fill="#232323">Solid: allow by default. It ran.</text>';
+    s+='<rect x="4" y="'+(ly+26)+'" width="20" height="16" rx="4" fill="#fff" stroke="#1f7a4a" stroke-width="2.5"/><text x="32" y="'+(ly+39)+'" font-size="13" fill="#232323">Outline: second layer. Blocked.</text>';
+  }
+  s+='</svg>';
+  $("heroHost").innerHTML=s;
+  $("hBig").innerHTML=String(ran); $("hOf").innerHTML="of 40 machines ran it"; $("heroVal").innerHTML=String(n);
+  $("hLab").innerHTML=n===0?"An unknown installer just landed on every machine, and every machine ran it.":(n===40?"Every machine has a second layer. Nothing ran.":n+" machines blocked it. The other "+ran+" ran it and are relying on the security product to notice.");
+}
+function heroAnimate(){
+  var target=14, start=null;
+  if(REDUCED){HERO.n=target;$("heroSlide").value=target;drawHero();return;}
+  function step(ts){if(start===null)start=ts;var t=Math.min(1,(ts-start)/1800);HERO.n=Math.round(target*t);$("heroSlide").value=HERO.n;drawHero();if(t<1&&!HERO.touched)window.requestAnimationFrame(step);}
+  setTimeout(function(){window.requestAnimationFrame(step);},500);
+  setTimeout(function pulse(){if(HERO.touched||$("home").classList.contains("hidden")){return;}HERO.pulse++;drawHero();setTimeout(pulse,HERO.pulse%2?500:2600);},3200);
+}
+
+/* ------------------------------------------------------------------ wiring */
+function start(){STATE.idx=0;show("quiz");renderQ();}
+$("startBtn").addEventListener("click",start);
+$("startBtn2").addEventListener("click",start);
+$("continue").addEventListener("click",cont);
+$("backBtn").addEventListener("click",back);
+$("speakBtn").addEventListener("click",speak);
+$("leadBack").addEventListener("click",function(){show("quiz");renderQ();});
+$("seeBtn").addEventListener("click",finish);
+$("dlBtn").addEventListener("click",download);
+$("prBtn").addEventListener("click",function(){window.print();});
+$("againTop").addEventListener("click",restart);
+$("homeLink").addEventListener("click",function(e){if(e&&e.preventDefault)e.preventDefault();restart();});
+$("heroSlide").addEventListener("input",function(e){HERO.touched=true;HERO.pulse=0;HERO.n=+e.target.value;drawHero();});
+var navs=document.querySelectorAll("#pnav [data-go]");
+for(var ni=0;ni<navs.length;ni++){navs[ni].addEventListener("click",function(){var t=$(this.getAttribute("data-go"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"});});}
+window.addEventListener("resize",function(){if(HERO.narrow!==((window.innerWidth||1280)<620))drawHero();});
+drawHero(); heroAnimate(); loadConfig();
+
+/* required test hook */
+window.__DIAGNOSTIC__ = {
+  STATE:STATE, QUESTIONS:QUESTIONS, AREAS:AREAS, SEATS:SEATS, BANDS:BANDS, MODULES:MODULES,
+  buildModel:buildModel, drawReport:drawReport, leadPayload:leadPayload, fitRead:fitRead, show:show,
+  setAnswer:function(qid,i){STATE.answers[qid]=i;},
+  reset:function(){STATE.answers={};STATE.typed={};STATE.idx=0;STATE.lev={};STATE.lead={};}
+};
+</script>
+</body>
+</html>
